@@ -1,4 +1,4 @@
-# Causal Machine Learning Framework for Glioblastoma Gene Regulatory Networks
+# Perturbation-Guided Ensemble Machine Learning Framework for Glioblastoma Gene Regulatory Networks
 
 [![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue.svg)](https://www.python.org/)
 [![R 4.2+](https://img.shields.io/badge/R-4.2%2B-blue.svg)](https://www.r-project.org/)
@@ -6,7 +6,7 @@
 
 This repository contains the complete, reproducible computational biology pipeline for:
 
-> **"A Perturbation-Aware Causal Machine Learning Framework Identifies Candidate Regulatory Hubs and Radiotherapy-Associated Network Rewiring in Glioblastoma"**  
+> **"A Perturbation-Guided Ensemble Machine Learning Framework Identifies Candidate Regulatory Hubs and Radiotherapy-Associated Network Rewiring in Glioblastoma"**  
 > *Omar Faroque, Mst. Homayra Jannaty, Md. Zakariya Alam Bappi, and Suman Biswas\**  
 > Department of Statistics and Data Science, Islamic University, Kushtia-7003, Bangladesh.  
 > \*Corresponding Author: `suman@stat.iu.ac.bd`
@@ -15,7 +15,12 @@ This repository contains the complete, reproducible computational biology pipeli
 
 ## Overview
 
-Inferring directed gene regulatory networks (GRNs) and resolving radiotherapy-induced rewiring from single-cell transcriptomics remains a major challenge due to high dimensionality, observational confounding, and sparsity. This framework integrates high-throughput *in vivo* single-cell CRISPR Perturb-seq data with a tri-algorithmic causal discovery ensemble, continuous constrained optimization, and experimental validation to identify master regulatory hubs and elucidate therapeutic resistance mechanisms in glioblastoma.
+Inferring directed gene regulatory networks (GRNs) and resolving radiotherapy-induced rewiring from single-cell transcriptomics remains a major challenge due to high dimensionality, observational confounding, and sparsity. This framework integrates high-throughput *in vivo* single-cell CRISPR Perturb-seq data with a tri-algorithmic directed network discovery ensemble (NOTEARS, GES, and RCI-NB) to establish a transparent two-tier regulatory architecture:
+
+- **Tier 1 (Direct CRISPR Interventional Network)**: 130 high-confidence directed interactions verified under targeted *in vivo* CRISPR knockout conditioning (|Δμ| > 0.1 SD, FDR < 0.01) via RCI-NB.
+- **Tier 2 (Global Structural Consensus DAG Network)**: 490 directed edges derived from continuous DAG optimization (NOTEARS) and score-based search (GES) spanning the 500-gene regulatory space.
+
+The framework prioritizes key candidate regulatory hubs (*Eef1a1, Psmb8, Flt1, Vim, Cenpa*) and resolves 11,916 radiotherapy-associated network rewiring events.
 
 ```
                               CRISPR Perturb-seq
@@ -192,11 +197,12 @@ If you use this codebase, methodology, or inferred networks in your research, pl
 
 ```bibtex
 @article{faroque2026perturbation,
-  title={A Perturbation-Aware Causal Machine Learning Framework Identifies Candidate Regulatory Hubs and Radiotherapy-Associated Network Rewiring in Glioblastoma},
+  title={A Perturbation-Guided Ensemble Machine Learning Framework Identifies Candidate Regulatory Hubs and Radiotherapy-Associated Network Rewiring in Glioblastoma},
   author={Faroque, Omar and Jannaty, Mst. Homayra and Bappi, Md. Zakariya Alam and Biswas, Suman},
-  journal={npj Systems Biology and Applications},
+  journal={Computers in Biology and Medicine},
+  note={Submitted},
   year={2026},
-  publisher={Nature Portfolio}
+  publisher={Elsevier}
 }
 ```
 
