@@ -179,6 +179,7 @@ p1 <- VlnPlot(gl261_filtered,
     axis.ticks = element_line(color = "black", size = 0.5),
     axis.title.x = element_blank(),
     plot.title = element_blank(),
+    plot.margin = margin(t = 10, r = 10, b = 10, l = 50, unit = "pt"),
     legend.position = "none"
   )
 
