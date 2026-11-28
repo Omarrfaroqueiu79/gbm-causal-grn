@@ -27,7 +27,7 @@ import os
 import warnings
 warnings.filterwarnings('ignore')
 
-# Publication visualization standards (Nature Portfolio style)
+# Visualization settings
 import matplotlib as mpl
 mpl.rcParams['font.family'] = 'sans-serif'
 mpl.rcParams['font.sans-serif'] = ['Arial', 'Helvetica', 'DejaVu Sans']

@@ -166,7 +166,7 @@ cat(sprintf("    Cells after QC: %d\n", ncol(gl261_filtered)))
 # Group the identities by cell type class definitions
 Idents(gl261_filtered) <- "scMRMA_manual"
 
-# Publication-ready quality control violin plot (Nature Portfolio theme: sans-serif font, clear axes)
+# Quality control violin plot (sans-serif font, clear axes)
 p1 <- VlnPlot(gl261_filtered, 
               features = c("nFeature_RNA", "nCount_RNA", "percent.mt"),
               ncol = 3, 

@@ -11,7 +11,7 @@ Manuscript: A Perturbation-Aware Causal Machine Learning Framework Identifies
 Description:
 Integrates Phase III consensus causal edges, Average Treatment Effects (ATE),
 and FDR-adjusted statistical significance to extract the high-confidence
-glioblastoma regulatory network, prioritize master regulatory hubs, detect
+glioblastoma regulatory network, prioritize candidate regulatory hubs, detect
 functional modules via Louvain clustering, and conduct GO/KEGG enrichments.
 ============================================================================
 """
@@ -29,7 +29,7 @@ from sklearn.preprocessing import minmax_scale
 
 warnings.filterwarnings('ignore')
 
-# Publication visualization standards (Nature Portfolio style)
+# Visualization settings
 import matplotlib as mpl
 mpl.rcParams['font.family'] = 'sans-serif'
 mpl.rcParams['font.sans-serif'] = ['Arial', 'Helvetica', 'DejaVu Sans']

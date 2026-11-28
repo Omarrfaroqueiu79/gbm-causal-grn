@@ -17,10 +17,10 @@ This repository contains the complete, reproducible computational biology pipeli
 
 Inferring directed gene regulatory networks (GRNs) and resolving radiotherapy-induced rewiring from single-cell transcriptomics remains a major challenge due to high dimensionality, observational confounding, and sparsity. This framework integrates high-throughput *in vivo* single-cell CRISPR Perturb-seq data with a tri-algorithmic directed network discovery ensemble (NOTEARS, GES, and RCI-NB) to establish a transparent two-tier regulatory architecture:
 
-- **Tier 1 (Direct CRISPR Interventional Network)**: 130 high-confidence directed interactions verified under targeted *in vivo* CRISPR knockout conditioning (|Δμ| > 0.1 SD, FDR < 0.01) via RCI-NB.
-- **Tier 2 (Global Structural Consensus DAG Network)**: 490 directed edges derived from continuous DAG optimization (NOTEARS) and score-based search (GES) spanning the 500-gene regulatory space.
+- **Tier 1 (Direct CRISPR Interventional Network)**: 130 high-confidence directed interactions empirically supported under targeted *in vivo* CRISPR knockout conditioning (`|Δμ| > 0.1 SD`, two-sided Mann–Whitney *U* `α = 0.01`) via RCI-NB.
+- **Tier 2 (Global Structural Consensus DAG Network)**: 490 directed edges across the 500-gene regulatory space retained by weighted ensemble consensus (`0.4·NOTEARS + 0.3·GES + 0.3·RCI-NB`, `τ ≥ 0.50`).
 
-The framework prioritizes key candidate regulatory hubs (*Eef1a1, Psmb8, Flt1, Vim, Cenpa*) and resolves 11,916 radiotherapy-associated network rewiring events.
+The framework prioritizes key candidate regulatory hubs (*Eef1a1, Psmb8, Flt1, Vim, Cenpa*) and resolves 11,916 radiotherapy-associated co-expression rewiring events.
 
 ```
                               CRISPR Perturb-seq
@@ -65,17 +65,31 @@ The framework prioritizes key candidate regulatory hubs (*Eef1a1, Psmb8, Flt1, V
 
 ## Key Findings & Benchmark Performance
 
-| Evaluation Metric | Causal Consensus Framework | Baseline (GENIE3) | Performance Differential |
-| :--- | :---: | :---: | :---: |
-| **Computational F1 Score** | **0.741** | 0.457 | **+62.1% improvement** |
-| **Area Under ROC (AUROC)** | **0.812** | 0.654 | **+24.2% improvement** |
-| **Precision** | **0.882** | 0.463 | **+90.5% improvement** |
-| **TRRUST v2 Biological F1** | **0.0827** | 0.0238 | **3.5-fold higher fidelity** |
-| **SB28 Cross-Model Jaccard** | **0.687** | — | High independent generalizability |
-| **SB28 Cross-Model F1** | **0.814** | — | Consistent cross-model topology |
+### 1. Internal Computational Consistency vs. Consensus Network (Table 6)
 
-- **Prioritized Master Regulatory Hubs:** *Eef1a1*, *Psmb8*, *Flt1*, *Vim*, *Cenpa*.
-- **Radiotherapy Rewiring:** 11,916 dynamically rewired edges identified between irradiated (RT) and untreated (noRT) tumor microenvironments, highlighting immunoproteasome activation and translational elongation arrest under ionizing radiation.
+| Method | AUROC | AUPR | Precision | F1-score |
+| :--- | :---: | :---: | :---: | :---: |
+| **Consensus framework (proposed)** | **0.999** | **0.554** | **0.555** | **0.710** |
+| **GES** | 0.999 | 0.491 | 0.491 | 0.659 |
+| **NOTEARS** | 0.999 | 0.411 | 0.411 | 0.583 |
+| **GENIE3** | 0.945 | 0.019 | 0.020 | 0.039 |
+| **SCENIC** | 0.000 | 0.000 | 0.000 | 0.000 |
+
+### 2. Biological Ground-Truth Validation Against TRRUST v2 (Table 7)
+
+| Algorithm | AUROC | AUPR | Precision | F1 Score |
+| :--- | :---: | :---: | :---: | :---: |
+| **Consensus** | 0.51533 | 0.00056 | **0.00612** *(7.9× vs. GENIE3)* | **0.01031** |
+| **GES** | 0.52519 | 0.00062 | 0.00501 | 0.00917 |
+| **NOTEARS** | 0.51936 | 0.00050 | 0.00336 | 0.00623 |
+| **GENIE3** | 0.55423 | 0.00045 | 0.00077 | 0.00154 |
+| **RCI** | 0.49974 | 0.00037 | 0.00000 | 0.00000 |
+
+### 3. External Cross-Lineage Validation (SB28 Model, 14,116 Cells) & Hubs
+
+- **SB28 Cross-Lineage Conservation:** **126 conserved directed edges** (**25.7%** of GL261 consensus edges; **42.7%** within the 377 shared gene subspace), corresponding to **16.2-fold enrichment** over chance (*P* = `1.81 × 10⁻¹¹⁶`; Jaccard = `0.031`, Precision = `0.257`, Recall = `0.034`, F1 = `0.060`).
+- **Prioritized Candidate Regulatory Hubs:** *Eef1a1*, *Psmb8*, *Flt1*, *Vim*, *Cenpa* (significantly enriched for cytokine-mediated and inflammatory signaling).
+- **Radiotherapy Rewiring:** **11,916** dynamically rewired co-expression edges (`|r| > 0.25`) identified between irradiated (RT) and untreated (noRT) tumor microenvironments while preserving core hub hierarchy.
 
 ---
 
