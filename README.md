@@ -213,10 +213,8 @@ If you use this codebase, methodology, or inferred networks in your research, pl
 @article{faroque2026perturbation,
   title={A Perturbation-Guided Ensemble Machine Learning Framework Identifies Candidate Regulatory Hubs and Radiotherapy-Associated Network Rewiring in Glioblastoma},
   author={Faroque, Omar and Jannaty, Mst. Homayra and Bappi, Md. Zakariya Alam and Biswas, Suman},
-  journal={Computational Biology and Chemistry},
-  note={Submitted},
-  year={2026},
-  publisher={Elsevier}
+  note={Manuscript submitted for publication},
+  year={2026}
 }
 ```
 
