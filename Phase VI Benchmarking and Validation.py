@@ -371,10 +371,10 @@ except FileNotFoundError:
 print("\n[6/6] Generating benchmarking figures...")
 
 if len(metrics_df) > 0:
-    fig, ax = plt.subplots(figsize=(8, 5.5), dpi=300)
-    methods_plot = ['GENIE3', 'NOTEARS', 'GES', 'RCI-NB', 'Consensus']
-    f1_scores = [0.03861, 0.58264, 0.65860, 0.00000, 0.71032]
-    colors = ['#D95F02', '#7570B3', '#E7298A', '#E6AB02', '#1B9E77']
+    fig, ax = plt.subplots(figsize=(8.6, 5.5), dpi=300)
+    methods_plot = ['GENIE3', 'SCENIC', 'NOTEARS', 'GES', 'RCI-NB', 'Consensus']
+    f1_scores = [0.03861, 0.00000, 0.58264, 0.65860, 0.00000, 0.71032]
+    colors = ['#D95F02', '#66A61E', '#7570B3', '#E7298A', '#E6AB02', '#1B9E77']
 
     bars = ax.bar(methods_plot, f1_scores, color=colors, width=0.55, edgecolor='white', linewidth=1.5)
     ax.set_ylabel('F1 Score', fontsize=12, fontweight='bold', labelpad=8)

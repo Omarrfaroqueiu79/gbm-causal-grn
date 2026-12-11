@@ -19,7 +19,9 @@ cran_packages <- c(
   "viridis",
   "RColorBrewer",
   "yaml",
-  "igraph"
+  "igraph",
+  "survival",
+  "data.table"
 )
 
 # Function to check and install missing packages

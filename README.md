@@ -58,6 +58,12 @@ The framework prioritizes key candidate regulatory hubs (*Eef1a1, Psmb8, Flt1, V
                     ┌───────────────────────────────────┐
                     │  Phase VI: Multi-Tier Validation  │ (Python & R)
                     │  (GENIE3, TRRUST v2, SB28 Model)  │
+                    └─────────────────┬─────────────────┘
+                                      │
+                                      ▼
+                    ┌───────────────────────────────────┐
+                    │  Phase VII: Human GBM Validation  │ (Python & R)
+                    │  (TCGA-GBM, CGGA-693, CGGA-325)   │
                     └───────────────────────────────────┘
 ```
 
@@ -73,6 +79,7 @@ The framework prioritizes key candidate regulatory hubs (*Eef1a1, Psmb8, Flt1, V
 | **GES** | 0.999 | 0.491 | 0.491 | 0.659 |
 | **NOTEARS** | 0.999 | 0.411 | 0.411 | 0.583 |
 | **GENIE3** | 0.945 | 0.019 | 0.020 | 0.039 |
+| **RCI-NB** | 0.500 | 0.002 | 0.000 | 0.000 |
 | **SCENIC** | 0.000 | 0.000 | 0.000 | 0.000 |
 
 ### 2. Biological Ground-Truth Validation Against TRRUST v2 (Table 7)
@@ -83,13 +90,20 @@ The framework prioritizes key candidate regulatory hubs (*Eef1a1, Psmb8, Flt1, V
 | **GES** | 0.52519 | 0.00062 | 0.00501 | 0.00917 |
 | **NOTEARS** | 0.51936 | 0.00050 | 0.00336 | 0.00623 |
 | **GENIE3** | 0.55423 | 0.00045 | 0.00077 | 0.00154 |
-| **RCI** | 0.49974 | 0.00037 | 0.00000 | 0.00000 |
+| **RCI-NB** | 0.49974 | 0.00037 | 0.00000 | 0.00000 |
+| **SCENIC** | 0.00000 | 0.00000 | 0.00000 | 0.00000 |
 
 ### 3. External Cross-Lineage Validation (SB28 Model, 14,116 Cells) & Hubs
 
 - **SB28 Cross-Lineage Conservation:** **126 conserved directed edges** (**25.7%** of GL261 consensus edges; **42.7%** within the 377 shared gene subspace), corresponding to **16.2-fold enrichment** over chance (*P* = `1.81 × 10⁻¹¹⁶`; Jaccard = `0.031`, Precision = `0.257`, Recall = `0.034`, F1 = `0.060`).
 - **Prioritized Candidate Regulatory Hubs:** *Eef1a1*, *Psmb8*, *Flt1*, *Vim*, *Cenpa* (significantly enriched for cytokine-mediated and inflammatory signaling).
-- **Radiotherapy Rewiring:** **11,916** dynamically rewired co-expression edges (`|r| > 0.25`) identified between irradiated (RT) and untreated (noRT) tumor microenvironments while preserving core hub hierarchy.
+- **Radiotherapy Rewiring:** **11,916** dynamically rewired co-expression edges (`|r| > 0.25`) identified between irradiated (RT) and untreated (noRT) tumor microenvironments (led by *Hsph1* connectivity gains and *Akr1b3*/*Sp110* losses) while preserving core hub hierarchy.
+
+### 4. Cross-Species Human GBM Validation (`TCGA-GBM`, `CGGA-693`, `CGGA-325`; n = 542 GBM)
+
+- **Regulatory Edge Conservation:** Mapped murine Tier 2 edges exhibited significantly higher human co-expression correlation magnitudes than 3,000 random background pairs across **TCGA-GBM** (`n = 154`, mean `|r| = 0.449`, *P* = `8.49 × 10⁻⁶⁰`), **CGGA-693** (`n = 249`, mean `|r| = 0.632`, *P* = `5.22 × 10⁻⁵⁰`), and **CGGA-325** (`n = 139`, mean `|r| = 0.465`, *P* = `6.84 × 10⁻⁵³`), with Tier 2 exceeding Tier 1 in every cohort (*P* ≤ `5.29 × 10⁻⁷`).
+- **GBM Overexpression, WHO Grade Progression & Recurrence:** `PSMB8`, `VIM`, and `CENPA` were overexpressed in GBM vs. non-tumor brain across all three cohorts (`FDR ≤ 2.11 × 10⁻⁴`); `VIM`, `CENPA`, `PSMB8`, `JUNB`, `SP110`, and `AKR1B1` escalated across WHO Grades II–IV (`FDR ≤ 0.0070`); `VIM`, `NR4A1`, `SP110`, `JUNB`, and `AKR1B1` were upregulated in recurrent vs. primary GBM (`CGGA-693`, `FDR ≤ 0.038`).
+- **Radiotherapy-Stratified Survival Risk:** `HSPH1` stratified adverse overall survival specifically in radiotherapy-treated **TCGA-GBM** (`n = 124`, Cox `HR = 1.78`, *P* = `0.0054`; age/sex-adjusted *P* = `0.0103`), `VIM` predicted shorter survival in both **CGGA-693** (`RT+ HR = 1.13`, *P* = `0.0221`) and **CGGA-325** (`RT+ HR = 1.27`, *P* = `0.0129`), and `AKR1B1` (`HR = 1.91`, *P* = `0.0161`) and `CENPA` (`HR = 1.30`, *P* = `0.0297`) predicted adverse post-radiotherapy survival in **CGGA-325**.
 
 ---
 
@@ -109,6 +123,9 @@ The framework prioritizes key candidate regulatory hubs (*Eef1a1, Psmb8, Flt1, V
 ├── Phase VI Benchmarking and Validation.py     # Phase VI: GENIE3, SB28 & TRRUST v2 validation
 ├── Phase VI Benchmarking and Validation.ipynb  # Phase VI: Jupyter Notebook
 ├── Phase VI-B Validation and Publication Figures.R # Phase VI-B: R publication figures & panels
+├── Phase VII Human Cohort Validation.py        # Phase VII: TCGA-GBM & CGGA cross-species validation
+├── Phase VII Human Cohort Validation.ipynb     # Phase VII: Jupyter Notebook
+├── Phase VII-B Human Survival Analysis.R       # Phase VII-B: Cox & KM radiotherapy survival analysis
 ├── requirements.txt                            # Python package dependencies
 ├── install_packages.R                          # R package installation script
 ├── .gitignore                                  # Git ignore rules for large datasets/caches
@@ -164,6 +181,8 @@ Place the processed `.Rds` objects into your local `Dataset/` directory:
 - `GL261_integrated_20230619.Rds` (Primary Discovery Cohort: 127,774 cells)
 - `SB28_micro4_20230619.Rds` (Independent Validation Cohort)
 
+Human GBM validation cohorts (**TCGA-GBM** RNA-seq, clinical matrix, and TCGA Pan-Cancer Clinical Data Resource survival outcomes via UCSC Xena; **CGGA** `mRNAseq_693`, `mRNAseq_325`, and `CGGA_RNAseq_Control_20` via the CGGA portal) are automatically retrieved into `Dataset/human_cohorts/` when running Phase VII.
+
 *Note on Path Portability:*  
 All scripts automatically detect relative directory layouts (`./Dataset` and `./outputs`). Alternatively, you may set custom locations via environment variables:
 ```bash
@@ -201,6 +220,12 @@ python "Phase VI Benchmarking and Validation.py"
 
 # Phase VI-B: Publication Figures & Cross-Phase Integration (R)
 Rscript "Phase VI-B Validation and Publication Figures.R"
+
+# Phase VII: Human GBM Cross-Species Validation (TCGA-GBM, CGGA-693, CGGA-325) (Python)
+python "Phase VII Human Cohort Validation.py"
+
+# Phase VII-B: Human Radiotherapy-Stratified Survival Analysis (R)
+Rscript "Phase VII-B Human Survival Analysis.R"
 ```
 
 ---
